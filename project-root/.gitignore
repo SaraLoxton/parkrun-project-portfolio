@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Ignore everything in data_clean (intermediate files), so GitHub gets less clutter
+data_clean/
+
+# Allow deliverables (final cleaned dataset)
+!deliverables/

@@ -1,0 +1,186 @@
+---
+title: "Client Report"
+author: "Group D"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    latex_engine: xelatex
+    number_sections: false
+    toc: false
+    fig_caption: true
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE, message = FALSE, warning = FALSE,
+  fig.align = "center", fig.width = 7, fig.height = 4.5
+)
+
+library(tidyverse)
+library(scales)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 13))
+
+load("../scripts/analysis_results.RData")
+
+#Format numbers/percentages (for inline display convenience)
+fmt_int <- function(x) comma(as.integer(x))
+fmt_pct <- function(x, acc = 0.1) percent(x, accuracy = acc)
+```
+
+## Background
+
+Puma plans to collaborate with Parkrun to expand its marketing reach among the running community in Christchurch. Our team focused on this objective by conducting data analysis on 11 weeks of Parkrun event data across all Christchurch sites, providing a foundation for Puma’s future marketing planning.
+
+A cleaned and anonymised dataset has been prepared for this purpose.
+
+This report serves as a client report, aiming to assist management in decision-making through clear data findings and visualisations.
+
+## Analysis
+
+The analysis is based on two data files:  
+
+**cleaned_parkrun.csv** — This dataset contains participant IDs, Parkrun site names, and basic demographic or club information. It has been processed strictly in accordance with the required standards, with a corresponding reference version prepared for comparison.
+
+**parkrun_sites.csv** — This file lists the geographical coordinates (latitude and longitude) of each Parkrun site. These data were used to calculate the distances between sites.
+
+\newpage
+
+### 1) Which Parkrun provides the best marketing opportunity with the largest number of people?
+
+`r parkrun_summary$parkrun[1]` has the highest number of unique participants (**`r fmt_int(parkrun_summary$num_people[1])`**)  
+— slightly above `r parkrun_summary$parkrun[2]` (**`r fmt_int(parkrun_summary$num_people[2])`**).  
+This suggests that **`r parkrun_summary$parkrun[1]`** represents the most effective site for **broad-reach marketing campaigns**.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height=3.5}
+ggplot(parkrun_summary,
+       aes(x = reorder(parkrun, num_people),
+           y = num_people)) +
+  geom_col(fill = "gray") +
+  geom_text(aes(label = comma(num_people)),
+            hjust = 0.1, vjust = 0.3, size = 3) +
+  coord_flip() +
+  labs(title = "Unique Participants by Parkrun",
+       x = "Parkrun Site", y = "Number of Participants")
+```
+
+\newpage
+
+### 2) Do new people come each week or is it always the same people?
+
+The chart below shows new participants joining over time.  
+The number of new runners gradually decreases, suggesting an early surge followed by steady repeat participation.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height=3.5}
+ggplot(weekly_new, aes(x = first_week, y = new_runners)) +
+  geom_line(linewidth = 1, colour = "gray") +
+  geom_point(size = 2, colour = "red") +
+  labs(title = "New Runners Joining Each Week (All Parkruns Combined)",
+       x = "Week", y = "Number of New Runners")
+```
+
+\newpage
+
+### 3) Do people move between Parkruns? If you advertise at fewer places, will you still reach other locations?
+
+Across all `r fmt_int(nrow(analysis_df))` Parkrun pairs analysed,
+we find that `r fmt_pct(mean(analysis_df$shared_runners > 0))` of site combinations share at least some participants.
+
+The coverage curve below shows cumulative reach as new sites are added,
+revealing diminishing returns after the top few locations.
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height=3.5}
+ggplot(coverage, aes(x = rank, y = pct_of_total)) +
+  geom_line() +
+  geom_point(size = 3) +
+  labs(
+    title = "Reach of Advertising vs. Number of Parkruns",
+    x = "Number of Parkruns Advertised At",
+    y = "Cumulative % of All Runners Reached (%)"
+  ) +
+  theme_minimal()
+```
+
+\newpage
+
+### 4) If Puma want to target elite runners, where should they focus their efforts?
+
+Elite runners are defined as the top 5% fastest finishers at each site (based on `time_sec`).
+Sites with the greatest number of elite finishes are optimal for performance-focused branding.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height=3.5}
+ggplot(elite_by_site, aes(x = reorder(parkrun, num_elite), y = num_elite)) +
+  geom_col(fill = "gray") +
+  geom_text(aes(label = paste0(comma(num_elite),
+                               " (", percent(elite_share, accuracy = 0.1), ")")),
+            hjust = -0.1, size = 3) +
+  coord_flip() +
+  expand_limits(y = max(elite_by_site$num_elite, na.rm = TRUE) * 1.1) +
+  labs(
+    title = "Elite Runners by Parkrun (Top 5% by Time)",
+    x = "Parkrun Site",
+    y = "Number of Elite Finishes"
+  ) +
+  theme_minimal(base_size = 13)
+```
+
+\newpage
+
+### 5) How many runners are consistent, and is consistency different across locations?
+
+Consistency is defined as runners whose total participation equals or exceeds the median number of runs (**`r median_runs`**).  
+Across all **`r fmt_int(num_consistent$total_consistent)`** consistent runners,  
+the **highest consistency rates** are found at **`r consistency_summary$parkrun[1]`**,  
+followed by **`r consistency_summary$parkrun[2]`**.  
+In contrast, **`r consistency_summary$parkrun[nrow(consistency_summary)]`** shows the lowest rate,  
+suggesting differences in community engagement across sites.  
+Sites with higher consistency rates appear to attract more loyal and returning participants,  
+while those with lower rates have broader but more casual audiences.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height=3.5}
+ggplot(consistency_summary,
+       aes(x = reorder(parkrun, consistency_rate),
+           y = consistency_rate)) +
+  geom_col(fill = "gray") +
+  geom_text(aes(label = percent(consistency_rate, accuracy = 0.1)),
+            hjust = 0, size = 3) +
+  coord_flip() +
+  scale_y_continuous(labels = percent_format()) +
+  labs(
+    title = "Consistency Rate by Parkrun",
+    x = "Parkrun Site",
+    y = "Consistency Rate"
+  )
+```
+
+\newpage
+
+### 6) Does the distance between Parkrun locations predict the amount of mixing between those locations?
+The analysis reveals a weak negative relationship between geographical distance and the number of shared runners across Parkrun sites.
+Although the regression line has a slight downward slope, the association is statistically insignificant (p ≈ 0.23, R² ≈ 0.075).
+This means that distance alone is not a strong predictor of runner overlap — most participants tend to stay within their local Parkrun, while only a small proportion travel to other nearby events.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.height=3.5}
+ggplot(analysis_df, aes(x = distance_km, y = shared_runners)) +
+  geom_point(size=3, alpha=0.7) +
+  geom_smooth(method = "lm", se = TRUE, colour="blue") +
+  labs(
+    title = "Does distance predict mixing between Parkruns?",
+    x = "Distance between Parkruns (km)",
+    y = "Shared Runners"
+  )
+```
+
+\newpage
+
+## Conclusion
+The number of new runners gradually declined over time, indicating that participation became dominated by repeat runners.
+Among the 21 Parkrun site pairs analysed, almost all showed some degree of participant overlap, particularly between geographically close locations.
+This suggests that although there is limited cross-site movement, most runners prefer to stay within their regular Parkrun.
+A slight negative relationship was found between geographical distance and the number of shared runners, meaning distance is not a major factor influencing runner crossover.
+
+If Puma aims to attract elite runners, the focus should be on Hagley, Foster, and Riverlution, which have the highest concentrations of elite participants.
+Across all sites, there are 1,675 consistent runners, with Hagley hosting the largest number of them.
+Additionally, Hagley has the highest total number of unique participants (2,443 people).
+
+In summary, Hagley Parkrun stands out as the most strategic site for promotion — it combines the largest audience base, the highest number of consistent runners, and a strong presence of elite participants, making it the most advantageous location for Puma’s marketing efforts.

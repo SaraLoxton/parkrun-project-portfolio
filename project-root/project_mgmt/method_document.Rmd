@@ -1,0 +1,134 @@
+---
+title: "Method Document"
+author: "Lab 2, Group D"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+# Roles:  
+
+Jack Bennett: All-rounder
+
+Max Blockley: All-rounder
+
+Sara Loxton: All-rounder
+
+Tingling Hu: All-rounder, Project Management
+
+$\\$
+
+# Contributions Log:  
+
+Jack Bennett: 3 questions, Methods log
+
+Max Blockley: 2 questions, Methods log
+
+Sara Loxton: Trello setup, Repo skeleton, Data extraction (cleaned data), 1 question, README
+
+Tingling Hu: Trello management, 2 questions, Client report
+
+$\\$
+
+\newpage
+
+# Meeting Notes:  
+## Meeting One - 22nd September:
+
+**Attendees:** Jack Bennett, Sara Loxton, Tingling Hu
+
+### Summary
+Our group held its first project meeting during the Monday lab session. We began by setting up and finalizing the Trello board structure, agreeing on how tasks would be assigned, updated, and reviewed each week. 
+
+While half of the team finalized the Trello board, the other half looked at the cleaned Parkrun dataset to familiarize ourselves with its structure, identify the main variables, and consider possible challenges. This discussion helped us outline which tasks could be worked on individually during the week. During the coming week, as we get to know each other, we will be allocating official roles so everyone can work to their strengths.
+
+The meeting concluded with an agreement to focus first on building the data extraction and cleaning pipeline, while continuing to explore the dataset independently. Progress will be tracked in Trello, and we will review our individual contributions and adjust responsibilities in the next meeting.
+
+### Key Decisions
+1. Layout of the repo Skeleton
+2. Trello Layout
+3. Data Extraction
+
+### Next Steps
+* Cleaning the data - All members assigned
+
+\newpage
+
+## Meeting Two - 25nd September:
+
+**Attendees:** Jack Bennett, Sara Loxton, Tingling Hu, Max Blockley
+
+### Summary
+Since the Monday lab session did not meet the intended progress, we held a second project meeting on Thursday from 15:00 to 16:30.
+The key outcomes of this meeting were:
+1. Sara Loxton introduced the repository skeleton and explained its usage. The group agreed on procedures for uploading code to avoid conflicts and duplication.
+2. Clearer responsibilities were assigned, and each member confirmed the specific questions they will analyse.
+3. We agreed to prepare the report in R Markdown (RMD).
+4. The team reviewed the data cleaning results together (with most of the code contributed by Sara).
+5. We confirmed the schedule of future meetings, project milestones, and overall direction. The Trello board was updated accordingly.
+We plan to begin preliminary analysis over the weekend and will discuss the findings in the next meeting, addressing any issues that may arise.
+
+### Key Decisions
+1. Data cleaning results
+2. Division of problem analysis tasks
+3. Project timetable
+
+### Next Steps
+Data Analysis - All members assigned
+
+\newpage
+
+## Meeting Three - 3nd October:
+
+**Attendees:** Jack Bennett, Sara Loxton, Tingling Hu
+
+### Summary
+Due to scheduling conflicts, we were unable to meet on Monday and instead held this week’s meeting on Friday at 12 p.m.
+Our main focus this week was confirming report task allocation and deadlines, all of which are expected to be completed by next Monday.
+Since Sara made major contributions to the coding work, we agreed to give her a lighter share in the writing stage:
+1. Sara will create the README file, as she wrote most of the core code.
+2. Tingling will write the client report and design visualisations suitable for a non-technical audience.
+3. Max and Jack will collaborate on the methodology report.
+Regarding data analysis, we reached the following conclusions:
+1. During the anonymisation process, we found that some participants had only a first name and no last name, which could lead to inaccuracies. We decided to consult the lecturer for guidance.
+2. Each member will help test and run the code to ensure compatibility across different environments.
+
+### Key Decisions
+1. Discussed data-analysis-related issues
+2. Confirmed task assignments for each section of the report
+
+### Next Steps
+Report writing — All members assigned
+Next meeting: Monday and Wednesday next week
+
+\newpage
+
+## Meeting Four - 4nd October:
+
+**Attendees:** Jack Bennett, Sara Loxton, Tingling Hu, Max Blockley
+
+### Summary
+The team consulted the lecturer about duplicate names and reviewed each member’s progress. Feedback was exchanged to ensure all sections of the report were on track.
+
+### Key Decisions
+1. The latest progress update has been uploaded
+2. The project has now entered the final stage
+
+### Next Steps
+Confirmed the final version of the report
+
+## Meeting Five - 8nd October:
+
+**Attendees:** Jack Bennett, Sara Loxton, Tingling Hu, Max Blockley
+
+### Summary
+During this meeting, we moved the CSV files into the deliverables folder, which caused some code to break. In addition, several members had used the same variable names, leading to issues during execution. We discussed and fixed these problems during the meeting and finalised the task allocation.
+For figure exporting, all ggplot charts should be exported as .png files into the designated folder.
+In the README document, Sara is responsible for completing the structure and tutor acknowledgements, while Tingling is in charge of summarising the findings in both the README and the client report visuals.
+Max and Jack will complete the methods report, and Tingling will handle the final packaging and submission.
+
+### Key Decisions
+1. All final files must be placed in the deliverables folder.
+2. All team members are required to check the final files before submission.
+
+### Next Steps
+Complete the final checks and upload the assignment
